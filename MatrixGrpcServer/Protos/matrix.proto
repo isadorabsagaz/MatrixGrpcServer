@@ -1,0 +1,25 @@
+syntax = "proto3"; 
+
+option csharp_namespace = "MatrixGrpcServer"; 
+
+package matrix; 
+
+service MatrixWorker {
+  rpc MultiplyBlock (MultiplyBlockRequest) returns (MultiplyBlockResponse); 
+}
+
+message MultiplyBlockRequest {
+  int32 startRow = 1; 
+  int32 endRow = 2; 
+  repeated Row rowsA = 3; 
+  repeated Row rowsB = 4; 
+}
+
+message Row {
+  repeated float values = 1; 
+}
+
+message MultiplyBlockResponse {
+  int32 startRow = 1;
+  repeated Row resultRows = 2;
+}
