@@ -5,13 +5,11 @@ namespace MatrixGrpcServer.Services;
 
 public class MatrixWorkerService(MatrixData matrices) : MatrixWorker.MatrixWorkerBase
 {
-    private readonly MatrixData _matrices = matrices;
-
     public override Task<MultiplyBlockResponse> MultiplyBlock(MultiplyBlockRequest request, ServerCallContext context)
     {
-        int numRowsA = _matrices.A.Rows;
-        int numColsB = _matrices.B.Columns;
-        int numColsA = _matrices.A.Columns;
+        int numRowsA = matrices.A.Rows;
+        int numColsB = matrices.B.Columns;
+        int numColsA = matrices.A.Columns;
 
         var result = new Matrix(numRowsA, numColsB);
 
@@ -22,7 +20,7 @@ public class MatrixWorkerService(MatrixData matrices) : MatrixWorker.MatrixWorke
                 float sum = 0;
                 for (int k = 0; k < numColsA; k++)
                 {
-                    sum += request.RowsA[i].Values[k] * _matrices.B[k, j];
+                    sum += request.RowsA[i].Values[k] * matrices.B[k, j];
                 }
 
                 result[i, j] = sum;

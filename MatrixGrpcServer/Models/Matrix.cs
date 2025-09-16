@@ -35,5 +35,4 @@ public class Matrix
         for (int j = 0; j < Columns; j++)
             Data[row, j] = values[j];
     }
-    
 }
